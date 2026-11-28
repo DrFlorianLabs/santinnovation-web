@@ -76,3 +76,27 @@ au consentement et à la mesure des pages vues.
    la base et des fichiers permet de rétablir l’état initial si nécessaire.
    Le domaine pointe déjà vers WordPress. Cette bascule se fait dans
    WordPress et ne nécessite aucune modification des DNS de la messagerie.
+
+HTTPS SUR L’HÉBERGEMENT OVH
+
+Dans Multisite, relever le dossier racine assigné à santinnovation.fr et www.santinnovation.fr. Si les deux noms utilisent des racines différentes, traiter chaque fichier séparément. Vérifier que le certificat couvre ces deux noms. Télécharger le fichier caché .htaccess de cette racine par SFTP, conserver sa copie datée sur le Mac et travailler sur une seconde copie. Si le fichier est absent, noter son absence avant de le créer.
+
+Insérer le bloc suivant en tête de la copie, avant « # BEGIN WordPress » et avant toute règle WordPress de réécriture. Conserver toutes les directives existantes. Comparer toute redirection de domaine ou de protocole existante avec ce bloc et résoudre les contradictions avant transfert.
+
+# BEGIN SantInnovation HTTPS
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(?:www\.)?santinnovation\.fr(?::(?:80|443))?$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{THE_REQUEST} "^[^[:space:]]+[[:space:]]+(/[^?[:space:]]*)"
+RewriteRule ^ https://santinnovation.fr%1 [R=308,NE,L]
+# END SantInnovation HTTPS
+
+Pour le premier essai, remplacer 308 par 307 dans la copie à transférer. Utiliser la même racine et les mêmes droits que le fichier d’origine. Tester depuis un navigateur sans session les trois variantes http://santinnovation.fr, http://www.santinnovation.fr et https://www.santinnovation.fr. Chacune doit rediriger en un saut vers le domaine nu en HTTPS, en gardant le chemin et les paramètres. Une requête directe sur https://santinnovation.fr/ doit afficher le site. Contrôler aussi un lien vers une page et une adresse contenant une chaîne de requête. Après vérification, rétablir 308 dans le bloc et répéter les contrôles.
+
+Les 22 contrôles locaux sur Apache 2.4.67 ont utilisé un serveur et un certificat de test. Refaire les contrôles sur OVH pour vérifier le certificat des deux noms, la transmission du protocole par un éventuel proxy et l’absence de boucle.
+
+Si le site affiche une erreur ou une boucle, remettre immédiatement le fichier d’origine. S’il était absent, retirer uniquement le bloc ajouté. Une redirection permanente déjà mémorisée peut persister dans le navigateur du visiteur.
+
+Guide OVHcloud du passage en HTTPS
+https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/ssl-activate-https-website
