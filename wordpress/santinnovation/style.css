@@ -1,7 +1,7 @@
 /*
 Theme Name: Sant’Innovation
 Description: Site vitrine de la maison de santé, avec annuaire et lieux de consultation.
-Version: 1.0.1
+Version: 1.0.2
 Requires at least: 6.6
 Requires PHP: 8.1
 Text Domain: santinnovation
@@ -14,6 +14,21 @@ Text Domain: santinnovation
 .icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .text-link { display: inline-flex; align-items: center; gap: .375rem; color: var(--color-teal-600); font-weight: 500; text-decoration: underline; text-underline-offset: .25em; overflow-wrap: anywhere; }
 .editorial:empty { display: none; }
+.msp-email-notice {
+    max-width: 65ch;
+    margin-block: 1rem 1.5rem;
+    padding: 1rem 1.25rem;
+    border-inline-start: .3rem solid #b45309;
+    border-radius: .75rem;
+    background: #fffbeb;
+    color: #302915;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.msp-email-notice strong { display: block; font-weight: 700; }
+.msp-email-notice p { margin-block: .5rem; }
+.msp-email-notice a { color: #07535b; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.msp-email-notice a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .admin-bar [data-elevate-on-scroll] { top: 32px; }
 summary::-webkit-details-marker { display: none; }
 .button-header { height: 2.5rem; white-space: nowrap; }

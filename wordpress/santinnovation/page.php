@@ -28,6 +28,9 @@ while (have_posts()) :
             <?php endif; ?>
         </div>
         <?php
+        if (in_array($slug, array('contact', 'mentions-legales'), true)) {
+            get_template_part('template-parts/contact-administratif');
+        }
         if ($slug === 'equipe') {
             get_template_part('template-parts/directory', null, array('heading' => 'h2'));
         }
@@ -58,13 +61,15 @@ while (have_posts()) :
                 <?php if (sant_theme_setting('horaires')) : ?><p class="whitespace-pre-line"><?php echo esc_html(sant_theme_setting('horaires')); ?></p><?php endif; ?>
             </div></div>
             <?php endif; ?>
-            <?php $contacts = array(); foreach (array('general' => array('Contact général', 'Questions générales sur l’organisation et le site.'), 'secretariat' => array('Secrétariat', 'Questions administratives non urgentes. Pas de demande médicale par e-mail.'), 'coordination' => array('Coordination', 'Professionnels, partenaires et institutions.')) as $key => $details) { $email = sant_theme_setting('contact.' . $key); if (is_email($email)) { $contacts[] = array('email' => $email, 'label' => $details[0], 'description' => $details[1]); } } ?>
-            <?php if (!$contacts) : ?><div class="surface mb-6 p-6"><h2 class="text-xl font-semibold">Joindre votre professionnel</h2><p class="mt-3 text-ink-700">Les coordonnées générales de la MSP sont en cours de vérification. Retrouvez les modalités de contact et de rendez-vous auprès de votre professionnel sur Doctolib.</p><div class="mt-5"><?php sant_theme_booking('Consulter Doctolib'); ?></div></div><?php endif; ?>
+            <?php $contacts = array(); foreach (array('secretariat' => array('Secrétariat', 'Questions administratives non urgentes. Pas de demande médicale par e-mail.'), 'coordination' => array('Coordination', 'Professionnels, partenaires et institutions.')) as $key => $details) { $email = sant_theme_setting('contact.' . $key); if (is_email($email)) { $contacts[] = array('email' => $email, 'label' => $details[0], 'description' => $details[1]); } } ?>
+            <?php if (!$contacts && !is_email(sant_theme_setting('contact.general'))) : ?><div class="surface mb-6 p-6"><h2 class="text-xl font-semibold">Joindre votre professionnel</h2><p class="mt-3 text-ink-700">Les coordonnées générales de la MSP sont en cours de vérification. Retrouvez les modalités de contact et de rendez-vous auprès de votre professionnel sur Doctolib.</p><div class="mt-5"><?php sant_theme_booking('Consulter Doctolib'); ?></div></div><?php endif; ?>
+            <?php if ($contacts) : ?>
             <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
                 <?php foreach ($contacts as $contact) : ?>
                 <div class="surface p-6"><h2 class="mt-3 font-display text-lg font-semibold text-blue-900"><?php echo esc_html($contact['label']); ?></h2><a class="mt-1 block break-all font-medium text-teal-600 hover:text-blue-900" href="mailto:<?php echo esc_attr($contact['email']); ?>"><?php echo esc_html($contact['email']); ?></a><p class="mt-2 text-sm text-ink-700"><?php echo esc_html($contact['description']); ?></p></div>
                 <?php endforeach; ?>
             </div>
+            <?php endif; ?>
         <?php endif; ?>
         <?php if (in_array($slug, array('contact', 'prendre-rendez-vous', 'informations-pratiques'), true)) : ?><div class="mt-10"><?php sant_theme_emergency(); ?></div><?php endif; ?>
     </div>

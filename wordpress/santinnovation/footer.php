@@ -23,10 +23,11 @@
             <?php endforeach; ?>
         </ul></div>
         <div id="contact" tabindex="-1" class="scroll-mt-24"><h2 class="font-display text-sm font-semibold uppercase tracking-wide text-white/90">Contact</h2>
+            <?php if (!is_page(array('contact', 'mentions-legales'))) { get_template_part('template-parts/contact-administratif'); } ?>
             <ul class="mt-4 space-y-2 text-sm text-white/70">
-                <?php foreach (array('general', 'secretariat') as $key) : $email = sant_theme_setting('contact.' . $key); if (is_email($email)) : ?>
+                <?php $email = sant_theme_setting('contact.secretariat'); if (is_email($email)) : ?>
                 <li><a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></li>
-                <?php endif; endforeach; ?>
+                <?php endif; ?>
                 <?php $phone = sant_theme_setting('telephone'); if ($phone) : ?><li><a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $phone)); ?>"><?php echo esc_html($phone); ?></a></li><?php endif; ?>
                 <?php $contact = sant_theme_page_url('contact'); if ($contact) : ?><li><a class="underline underline-offset-4" href="<?php echo esc_url($contact); ?>">Informations de contact</a></li><?php endif; ?>
             </ul>
