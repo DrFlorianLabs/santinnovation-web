@@ -1,0 +1,42 @@
+{
+  "mentions-legales": {
+    "resume": "L’éditeur du site santinnovation.fr, la direction de la publication et l’hébergeur.",
+    "paragraphes": [
+      "<h2>Éditeur</h2>",
+      "<p>La Maison de santé pluriprofessionnelle des Flûttes Agasses – Sant’Innovation édite ce site. Cette société interprofessionnelle de soins ambulatoires (SISA) à capital variable est immatriculée sous le numéro 103 103 974 RCS Besançon. Son siège social se trouve au 14 rue Henri et Maurice Baigue, 25000 Besançon.</p>",
+      "<p>L’Annuaire des entreprises indique un capital de 90 €. L’annonce de constitution du 3 avril 2026 fixe le capital minimum à 30 €. <a href=\"https://annuaire-entreprises.data.gouv.fr/entreprise/103103974\">Consulter la fiche officielle de la société</a>.</p>",
+      "<p>Mathilde Vareta, gérante de la société, assure la direction de la publication.</p>",
+      "<h2>Hébergement</h2>",
+      "<p>OVH SAS héberge le site au titre de l’offre d’hébergement web. Son siège se trouve au 2 rue Kellermann, 59100 Roubaix, France. Vous pouvez joindre l’hébergeur au <a href=\"tel:1007\">1007</a> depuis la France ou au <a href=\"tel:+33972101007\">+33 9 72 10 10 07</a> depuis l’étranger.</p>",
+      "<h2>Services et contenus</h2>",
+      "<p>Les informations du site orientent les patients vers les professionnels et leurs lieux de consultation. Les rendez-vous en ligne se prennent sur Doctolib. Les itinéraires s’ouvrent dans Google Maps. La carte interactive utilise les fonds de l’Institut national de l’information géographique et forestière (IGN).</p>"
+    ]
+  },
+  "confidentialite": {
+    "resume": "Les choix proposés lors de votre visite et les coordonnées pour exercer vos droits.",
+    "paragraphes": [
+      "<h2>Qui traite vos données ?</h2>",
+      "<p>La Maison de santé pluriprofessionnelle des Flûttes Agasses – Sant’Innovation est responsable des traitements liés à ce site. Pour une question ou pour exercer vos droits, écrivez à la gérance, 14 rue Henri et Maurice Baigue, 25000 Besançon. Ce site vitrine ne propose ni compte patient ni formulaire médical. Gardez vos informations de santé pour vos échanges avec votre professionnel.</p>",
+      "<h2>Compter les pages vues</h2>",
+      "<p>La maison de santé (MSP) vous demande votre accord pour mesurer la fréquentation du site. Quand la mesure est active et que vous l’acceptez, chaque page consultée ajoute une vue au total du jour. Le compteur enregistre deux informations, la date et le nombre total de vues. Il les conserve pendant 90 jours dans la base active. Des totaux plus anciens peuvent subsister jusqu’au renouvellement des sauvegardes. Les personnes habilitées de la MSP peuvent consulter ce tableau. Il ne contient ni adresse IP, ni identifiant de visiteur, ni adresse des pages consultées.</p>",
+      "<p>Vous pouvez refuser et continuer à consulter tout le site. Si vous exprimez un choix, le navigateur enregistre votre réponse et sa date dans son stockage local pendant 180 jours. Vous pouvez changer d’avis ou retirer votre accord à tout moment dans « Mes préférences d’audience », en bas de chaque page. Le retrait vaut pour les consultations à venir. Les totaux déjà enregistrés ne permettent pas d’isoler une visite individuelle.</p>",
+      "<h2>Fonctionnement et sécurité du site</h2>",
+      "<p>OVH SAS reçoit votre adresse IP pour transmettre les pages à votre navigateur. Les journaux de l’hébergement peuvent enregistrer cette adresse, la date et l’heure, la page demandée, la page d’origine et le type de navigateur. La MSP et son hébergeur utilisent ces journaux pour repérer les incidents et protéger le site. Ce traitement repose sur l’intérêt légitime de la MSP à assurer la disponibilité et la sécurité de son site. Seules les personnes habilitées peuvent consulter les journaux. Ils fonctionnent aussi lorsque vous refusez le compteur de la MSP.</p>",
+      "<p>Sur cet hébergement mutualisé, OVH prévoit également un cookie technique de répartition de charge appelé « SERVER ID ». Lorsqu’il est utilisé, il dirige les requêtes vers le même serveur pendant moins de 24 heures. Son fonctionnement est indépendant de votre choix d’audience.</p>",
+      "<h2>Statistiques de l’hébergeur</h2>",
+      "<p>OVHcloud Web Statistics est activé par défaut sur l’offre d’hébergement mutualisé. Lorsque ce service fonctionne, OVH utilise des données de trafic (adresse IP, page demandée, durée de la requête et navigateur) pour établir sur ses serveurs des rapports anonymisés et agrégés. Le choix exprimé pour le compteur de la MSP agit uniquement sur ce compteur. OVH indique que ses rapports restent consultables pendant 40 mois au maximum. <a href=\"https://contract.eu.ovhapis.com/1.0/pdf/contrat_partWeb-fr.pdf\">Conditions de l’hébergement web, article 9</a>.</p>",
+      "<h2>Carte, itinéraires et rendez-vous</h2>",
+      "<p>Vous pouvez lire les adresses des cabinets sans ouvrir la carte. La MSP propose cette carte dans son intérêt légitime à faciliter l’accès aux lieux de soins. Lorsque vous choisissez « Afficher la carte IGN », votre navigateur demande les images à l’IGN. L’IGN reçoit alors votre adresse IP et la zone de la carte à afficher. Le site ne demande pas votre position géographique. <a href=\"https://www.ign.fr/institut/donnees-caractere-personnel\">Protection des données par l’IGN</a>.</p>",
+      "<p>Si vous ouvrez un itinéraire, vous êtes dirigé vers Google Maps avec l’adresse du cabinet choisi. Si vous ouvrez un lien de rendez-vous, vous quittez le site pour Doctolib. Ces services appliquent leur propre politique de confidentialité.</p>",
+      "<h2>Vos droits</h2>",
+      "<p>Vous pouvez écrire à la gérance, 14 rue Henri et Maurice Baigue, 25000 Besançon. Selon le traitement concerné, vous pouvez demander l’accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation de leur utilisation. Vous pouvez aussi vous opposer, pour des raisons tenant à votre situation, aux traitements fondés sur l’intérêt légitime de la MSP. Vous disposez du droit d’<a href=\"https://www.cnil.fr/fr/adresser-une-plainte\">introduire une réclamation auprès de la CNIL</a>.</p>"
+    ]
+  },
+  "accessibilite": {
+    "resume": "Les aides à la consultation et le contact pour signaler une difficulté.",
+    "paragraphes": [
+      "<p>Le site propose une navigation au clavier, des adresses en texte et des liens d’itinéraire utilisables indépendamment de la carte. Les décors tiennent compte de la préférence de réduction des animations.</p>",
+      "<p>Aucun audit RGAA complet n’a été réalisé. Si une page vous empêche d’accéder à une information, vous pouvez indiquer la page et la difficulté rencontrée à la gérance de la Maison de santé Sant’Innovation, 14 rue Henri et Maurice Baigue, 25000 Besançon.</p>"
+    ]
+  }
+}

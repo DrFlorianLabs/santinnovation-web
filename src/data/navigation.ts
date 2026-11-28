@@ -3,8 +3,15 @@ export interface NavItem {
   href: string;
 }
 
+export const vitrine = process.env.SITE_VITRINE === '1';
+
 /** Navigation principale (header). */
-export const mainNav: NavItem[] = [
+export const mainNav: NavItem[] = vitrine ? [
+  { label: "L'équipe", href: "/#equipe" },
+  { label: "Les lieux", href: "/#lieux" },
+  { label: "Projet de santé", href: "/#projet-de-sante" },
+  { label: "Contact", href: "/contact" },
+] : [
   { label: "Actualités", href: "/#actualites" },
   { label: "L'équipe", href: "/#equipe" },
   { label: "Les lieux", href: "/#lieux" },
@@ -17,8 +24,10 @@ export const mainNav: NavItem[] = [
 export const footerNav: NavItem[] = [
   { label: "Prendre rendez-vous", href: "/#rendez-vous" },
   { label: "Informations pratiques", href: "/#lieux" },
-  { label: "Rejoindre la MSP", href: "/rejoindre" },
-  { label: "Contact", href: "/#contact" },
+  ...(!vitrine ? [
+    { label: "Rejoindre la MSP", href: "/rejoindre" },
+    { label: "Contact", href: "/#contact" },
+  ] : []),
 ];
 
 /** Liens légaux (footer bas). */

@@ -12,7 +12,7 @@ const lieux = (await getCollection("lieux")).sort(
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative mt-24 overflow-hidden bg-blue-950 text-white/80">
+<footer class="relative mt-24 overflow-hidden bg-blue-950 pb-20 text-white/80 sm:pb-0">
   <!-- Halo de profondeur en haut du footer -->
   <div
     class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-500/60 to-transparent"
@@ -121,6 +121,8 @@ const year = new Date().getFullYear();
             </li>
           ))
         }
+        <li><button type="button" class="consent-footer-button" data-consent-open hidden>Mes préférences d’audience</button></li>
+        <li><button type="button" class="consent-footer-button" data-consent-withdraw hidden>Retirer mon accord</button></li>
       </ul>
     </div>
   </div>

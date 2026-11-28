@@ -63,7 +63,7 @@
     "id": "mentions-legales",
     "titre": "Mentions légales",
     "resume": "Informations sur cette version de présentation.",
-    "bodyHtml": "<p>Cette version de présentation du site Sant’Innovation est publiée sur GitHub Pages avec les textes, l’équipe et les adresses validés par la MSP. Le transfert du site vers OVHcloud est prévu dans un second temps.</p><p>Les informations complètes sur l’éditeur, la direction de la publication, l’immatriculation et le contact institutionnel restent à compléter avant l’ouverture du site définitif.</p><p>Les prises de rendez-vous se font sur le site de Doctolib. Les itinéraires ouvrent Google Maps. Le fond de carte porte les crédits de son fournisseur.</p>",
+    "bodyHtml": "<p>Cette version de présentation du site Sant’Innovation réunit les textes, l’équipe et les adresses validés par la MSP. La mise en ligne sur santinnovation.fr est prévue dans un second temps.</p><p>Les informations complètes sur l’éditeur, la direction de la publication, l’immatriculation et le contact institutionnel restent à compléter avant l’ouverture du site définitif.</p><p>Les prises de rendez-vous se font sur le site de Doctolib. Les itinéraires ouvrent Google Maps. Le fond de carte porte les crédits de son fournisseur.</p>",
     "visible": true,
     "archive": false,
     "liens": []
@@ -72,7 +72,7 @@
     "id": "confidentialite",
     "titre": "Confidentialité",
     "resume": "Vos données lors de la consultation de cette version de présentation.",
-    "bodyHtml": "<p>Le site ne propose ni compte patient, ni formulaire médical, ni mesure d’audience. Ne transmettez aucune donnée de santé par ce site.</p><p>Les rendez-vous sont pris directement sur Doctolib. Les liens d’itinéraire ouvrent Google Maps, où vous pouvez choisir votre point de départ. Ce site ne demande pas votre géolocalisation.</p><p>La carte interactive se charge automatiquement lorsque vous consultez la rubrique des lieux. Le fournisseur du fond de carte, l’IGN, reçoit alors votre adresse IP et les informations techniques nécessaires à son affichage. GitHub Pages héberge cette version de présentation et peut traiter des journaux techniques.</p><p>Le contact pour les données personnelles et les informations réglementaires complètes restent à préciser avant l’ouverture du site définitif.</p>",
+    "bodyHtml": "<p>Cette version de présentation ne propose ni compte patient ni formulaire médical. La mesure d’audience y est désactivée. Les préférences d’audience choisies sont mémorisées sur votre appareil pendant 180 jours et peuvent être modifiées en bas de page. Ne transmettez aucune donnée de santé par ce site.</p><p>Les rendez-vous sont pris directement sur Doctolib. Les liens d’itinéraire ouvrent Google Maps, où vous pouvez choisir votre point de départ. Ce site ne demande pas votre géolocalisation.</p><p>Les adresses peuvent être consultées sans afficher de carte. Si vous choisissez de charger la carte interactive, l’IGN reçoit votre adresse IP et les informations techniques nécessaires à son affichage. Lorsque cette version de présentation est consultée sur GitHub Pages, l’hébergeur peut traiter des journaux techniques.</p>",
     "visible": true,
     "archive": false,
     "liens": []

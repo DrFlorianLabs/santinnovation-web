@@ -1,28 +1,30 @@
-# Mise à jour validée — 10 octobre 2026
+# Équipe et lieux — 15 novembre 2026
 
-Cette mise à jour remplace les rattachements et incertitudes historiques ci-dessous. Autorité : liste nominative et autorisation de publication explicites de l’utilisateur dans ce chat. Les orthographes Anaelle Bizet et Mathilde Varetta suivent cette validation ; Doctolib conserve son propre slug `annaelle-bizet`.
+Le tableau reprend les rattachements validés le 10 octobre et les décisions communiquées le 15 novembre. L’équipe publique compte huit professionnels. Pour Anaelle Bizet, le lien Doctolib utilise l’identifiant `annaelle-bizet`.
 
 | Lieu harmonisé | Professionnels validés | Position IGN/BAN WGS84 |
 | --- | --- | --- |
-| 14 rue Henri et Maurice Baigue, 25000 Besançon | Patrick Vuattoux, Florian Sibille, Mathilde Guillaume–Sage (à partir du 01/01/2027), Mathilde Varetta, Florence Delay | 47.253549, 6.025856 |
+| 14 rue Henri et Maurice Baigue, 25000 Besançon | Patrick Vuattoux, Florian Sibille, Mathilde Vareta, Florence Delay | 47.253549, 6.025856 |
 | 57 rue des Flûttes Agasses, 25000 Besançon | Serge Mazzucotelli, Laurent Arnoux | 47.260824, 6.035409 |
 | 32 chemin de Vieilley, 25000 Besançon | Anaelle Bizet, Lara Martin del Pino | 47.262583, 6.031432 |
 
-Magali Saada-Baron retirée de l’équipe publique ; ancienne fiche archivée dans le CMS privé. Florence Delay est présentée comme infirmière, coordinatrice, infirmière d’équipe et de recherche. Les horaires, téléphone général et accès PMR ne sont pas inventés.
+Mathilde Vareta assure actuellement la gérance. Florence Delay est présentée comme infirmière, coordinatrice, infirmière d’équipe et de recherche.
+
+Les deux kinésithérapeutes sont rattachées au 32 chemin de Vieilley. La Ville de Besançon reprend cette graphie et ce numéro dans ses actes. [Recueil des actes de juin 2021](https://datasets.grandbesancon.fr/fichiers/RAA/vb/raa_VilleDeBesancon_2021_06.pdf)
 
 Liens Doctolib vérifiés le 10 octobre : [MSP](https://www.doctolib.fr/maison-de-sante/besancon/msp-sant-innovation), [Patrick Vuattoux](https://www.doctolib.fr/medecin-generaliste/besancon/patrick-vuattoux), [Serge Mazzucotelli](https://www.doctolib.fr/medecin-generaliste/besancon/serge-mazzucotelli), [Florian Sibille](https://www.doctolib.fr/medecin-generaliste/besancon/florian-sibille), [Anaelle Bizet](https://www.doctolib.fr/masseur-kinesitherapeute/besancon/annaelle-bizet). Le bouton MSP ouvre la page collective sans forcer un lieu par paramètre `pid`. Les quatre boutons individuels ouvrent les fiches nominales correspondantes ; aucune réservation n’a été engagée.
 
-Aucun lien individuel correspondant confirmé pour Mathilde Guillaume–Sage, Mathilde Varetta, Florence Delay, Laurent Arnoux et Lara Martin del Pino. Cela ne prouve pas l’absence d’une page ; aucun lien supposé ni remplacement implicite par le lien collectif n’est affiché sous leur nom.
+Les fiches de Mathilde Vareta, Florence Delay, Laurent Arnoux et Lara Martin del Pino renvoient aux informations de leur lieu de consultation.
 
 Géocodage : [API IGN](https://data.geopf.fr/geocodage/search?q=14%20rue%20Henri%20et%20Maurice%20Baigue%20Besancon&limit=1), index adresses BAN, trois réponses uniques de type numéro, scores 0,977 à 0,979. Une position de numéro ne certifie pas l’entrée accessible. Les itinéraires Google Maps sont dérivés de l’adresse commune à chaque lieu, sans collecte de la position du visiteur.
 
-Fond de carte : [Plan IGN](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN), Licence Ouverte, [service WMTS officiel](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/), couche `GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2`, matrice `PM_0_19`. Appel sans clé vérifié ; chargement automatique à l’approche de la carte, demandé lors de la relecture utilisateur, et attribution maintenue. Remplace CARTO, dont les conditions actualisées le 29 septembre demandent une clé.
+Fond de carte : [Plan IGN](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN), Licence Ouverte, [service WMTS officiel](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/), couche `GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2`, matrice `PM_0_19`. Appel sans clé vérifié ; chargement après sélection de « Afficher la carte IGN » et attribution maintenue. Remplace CARTO, dont les conditions actualisées le 29 septembre demandent une clé.
 
 Les textes projet de santé, TEAM-IC et DMH antérieurement soumis à relecture ont été explicitement validés pour publication par l’utilisateur. Les documents internes sources ne sont pas transférés. TEAM-IC est présenté comme projet de recherche sans résultat ni recrutement ouvert annoncé. Soins et parcours reste vide.
 
 ## Compétences et partenaires — complément validé du 10 octobre
 
-Les compétences proviennent des indications directes de l’utilisateur : médecine de famille, pédiatrie, soins palliatifs et visites à domicile pour Patrick Vuattoux, Serge Mazzucotelli et Florian Sibille ; sommeil et polygraphie nocturne pour Patrick ; nutrition et prise en charge de l’obésité pour Mathilde Guillaume–Sage ; kinésithérapie de la main pour Anaelle Bizet ; infirmière de recherche et d’équipe pour Florence Delay. Il s’agit de domaines déclarés, pas de nouvelles qualifications ordinales vérifiées. La date d’arrivée future de Mathilde est conservée. Florence garde sa profession infirmière et sa fonction de coordination.
+Les fiches reprennent les domaines d’exercice indiqués par l’utilisateur. Patrick Vuattoux, Serge Mazzucotelli et Florian Sibille indiquent la médecine de famille, la pédiatrie, les soins palliatifs et les visites à domicile. Patrick Vuattoux indique aussi la médecine du sommeil et la polygraphie nocturne. Anaelle Bizet indique la kinésithérapie de la main. Florence Delay indique les soins infirmiers en équipe et en recherche.
 
 L’utilisateur confirme l’ajout de l’ARS Bourgogne-Franche-Comté, de la CPTS CaPaciTéS Besançon & Métropole et de FeMaSCo-BFC aux partenaires. Leur nom et leur identité ont été vérifiés sur leur site officiel. Cette mention ne prétend pas qualifier un financement ou un contrat. Les cinq logos ci-dessous sont copiés à l’identique, hébergés localement ; aucun document de recherche interne n’est publié.
 

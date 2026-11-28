@@ -79,10 +79,10 @@
   {
     "id": "mathilde-varetta",
     "prenom": "Mathilde",
-    "nom": "Varetta",
-    "titreAffiche": "Mathilde Varetta",
+    "nom": "Vareta",
+    "titreAffiche": "Mathilde Vareta",
     "profession": "infirmier",
-    "professionLabel": "Infirmière",
+    "professionLabel": "Infirmière et gérante",
     "ordre": 4,
     "bodyHtml": "",
     "visible": true,

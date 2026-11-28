@@ -20,6 +20,17 @@ export default defineConfig({
         }
       },
     },
+  }, {
+    name: 'rubriques-editoriales',
+    hooks: {
+      'astro:config:setup': ({ injectRoute }) => {
+        if (process.env.SITE_VITRINE === '1') return;
+        for (const page of ['actualites/index', 'actualites/[slug]', 'activites/[slug]',
+          'soins-et-parcours', 'recherche-innovation', 'innovations/[slug]', 'rejoindre']) {
+          injectRoute({ pattern: `/${page.replace(/\/index$/, '')}`, entrypoint: `./src/pages/_editorial/${page}.astro` });
+        }
+      },
+    },
   }, mdx(), sitemap()],
   build: { inlineStylesheets: 'never' },
   vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },

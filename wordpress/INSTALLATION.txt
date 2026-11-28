@@ -1,0 +1,78 @@
+SANT’INNOVATION — INSTALLATION WORDPRESS
+
+Destination : l’installation WordPress de la MSP sur https://santinnovation.fr/.
+La livraison contient la vitrine relue et les rubriques adaptées à l’hébergement,
+au consentement et à la mesure des pages vues.
+
+1. Utiliser le module WordPress déjà installé sur l’hébergement Starter de
+   la MSP. Se connecter par HTTPS. Relever le thème actif, la page d’accueil,
+   la structure des permaliens et le réglage d’indexation. Sauvegarder la
+   base et les fichiers avant de changer les réglages.
+
+2. Garder la préparation privée pendant la recette. Le réglage « Demander aux
+   moteurs de recherche de ne pas indexer ce site » limite l’indexation et ne
+   protège pas l’accès. Utiliser la protection d’accès de l’hébergeur pour
+   l’espace de préparation, puis tester depuis une session anonyme.
+   Sur l’installation d’attente déjà publique, relever la visibilité de l’article
+   et de la page d’exemple. Avec l’accord de la MSP, les remettre en brouillon.
+   Dans Réglages > Commentaires, fermer commentaires et notifications par lien
+   pour les nouvelles publications. Vérifier aussi l’article déjà créé et les
+   commentaires d’exemple approuvés. Si l’un est public, son désapprouvation
+   le replace en modération. Ces opérations sont réversibles.
+
+3. Dans Extensions > Ajouter une extension > Téléverser, importer
+   santinnovation-contenus.zip puis l’activer. Dans Apparence > Thèmes,
+   importer santinnovation.zip et utiliser l’aperçu avant la bascule.
+
+4. Dans Outils > Importer les contenus Sant’Innovation, sélectionner
+   contenus-approuves.json. Relire le bilan. Les fiches sont créées en brouillon.
+   Une nouvelle importation conserve les fiches déjà présentes et leurs
+   modifications. Ne pas placer le fichier d’import dans la racine publique.
+
+5. Relire les lieux, leurs adresses et leurs professionnels, puis les publier.
+   Relire et publier les fiches de l’équipe et les textes de présentation.
+   Régler la page d’accueil et les permaliens si l’outil d’import le demande.
+   Vérifier la page d’accueil, les huit fiches, les trois lieux, les liens de
+   rendez-vous, les itinéraires et le rendu mobile.
+   Dans Réglages > Confidentialité, sélectionner la page publiée
+   « Confidentialité ». En session anonyme, vérifier le plan de site,
+   l’absence de l’article et de la page d’exemple, du formulaire de
+   commentaire et de tout commentaire d’exemple visible.
+
+6. Vérifier le téléphone professionnel de l’éditeur dans les mentions
+   légales, l’adresse postale pour les droits et les coordonnées que la MSP
+   souhaite effectivement publier. Les textes de production proviennent
+   de wordpress/informations-publiques.json et sont éditables dans Pages.
+   Comparer direction de publication et capital aux derniers actes disponibles.
+   Relever la durée des journaux bruts ou les critères effectifs qui la
+   déterminent, et les reporter dans la page. Vérifier le statut réel de
+   Web Statistics. Adapter la notice à ce statut et au contrat souscrit.
+   Conserver en interne les clauses OVH sur la sous-traitance, la liste des
+   habilitations et les fiches de registre applicables au site.
+
+7. Créer un compte nominatif d’édition pour la coordination depuis Comptes.
+   Chaque personne choisit son propre mot de passe. Vérifier que ce compte
+   peut modifier les contenus et publier une correction, puis la restaurer
+   grâce aux versions. Utiliser uniquement des contenus fictifs pour cet essai.
+   Contrôler les capacités de l’éditeur sur le contenu HTML et les intégrations
+   externes, l’affichage des noms d’auteur et les avatars. Identifier qui
+   administre les accès WordPress et qui peut consulter les journaux OVH.
+
+8. Activer le thème sur le module existant, sélectionner « Accueil » comme
+   page d’accueil statique, utiliser les permaliens « Titre de la publication »
+   et le fuseau Europe/Paris. Pour la publication, autoriser l’indexation.
+   Dans le menu Audience, cocher « Activer la mesure des vues consenties »
+   et enregistrer. Contrôler sur navigateur vierge l’absence de comptage avant
+   choix, le refus, l’acceptation puis le retrait depuis le pied de page.
+   Vérifier la carte à la demande et l’accès au tableau quotidien pour la
+   coordination. La mesure reste en pause sur le site de préparation.
+   Conserver la date de bascule, le manifeste livré, les réglages et des captures
+   datées du choix sur mobile et ordinateur. Pour la recette du compteur,
+   utiliser un navigateur ordinaire hors connexion administrateur.
+
+9. Retour arrière sur le module existant. Désactiver le compteur depuis
+   Audience. Rétablir les réglages précédents, le thème d’origine et la
+   visibilité antérieure des contenus importés. La sauvegarde privée de
+   la base et des fichiers permet de rétablir l’état initial si nécessaire.
+   Le domaine pointe déjà vers WordPress. Cette bascule se fait dans
+   WordPress et ne nécessite aucune modification des DNS de la messagerie.

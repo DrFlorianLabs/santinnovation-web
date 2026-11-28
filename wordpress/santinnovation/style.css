@@ -1,0 +1,25 @@
+/*
+Theme Name: Sant’Innovation
+Description: Site vitrine de la maison de santé, avec annuaire et lieux de consultation.
+Version: 1.0.1
+Requires at least: 6.6
+Requires PHP: 8.1
+Text Domain: santinnovation
+*/
+
+/* Presentation compiled from the reviewed local vitrine by package-wordpress.mjs. */
+@import url("assets/vitrine/vitrine.css");
+
+/* Only WordPress and native helper adjustments; the vitrine owns the design. */
+.icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.text-link { display: inline-flex; align-items: center; gap: .375rem; color: var(--color-teal-600); font-weight: 500; text-decoration: underline; text-underline-offset: .25em; overflow-wrap: anywhere; }
+.editorial:empty { display: none; }
+.admin-bar [data-elevate-on-scroll] { top: 32px; }
+summary::-webkit-details-marker { display: none; }
+.button-header { height: 2.5rem; white-space: nowrap; }
+.button-large > .icon { width: 22px; height: 22px; }
+.wp-caption { max-width: 100%; }
+.wp-caption-text, figcaption { margin-top: .5rem; color: var(--color-ink-500); font-size: .8rem; }
+.aligncenter { display: block; margin-inline: auto; }
+@media (max-width: 782px) { .admin-bar [data-elevate-on-scroll] { top: 46px; } }
+@media (max-width: 600px) { .admin-bar [data-elevate-on-scroll] { top: 0; } }

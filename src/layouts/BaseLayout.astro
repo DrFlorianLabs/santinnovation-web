@@ -9,6 +9,7 @@ import "../styles/global.css";
 import PublicHeader from "@components/PublicHeader.astro";
 import PublicFooter from "@components/PublicFooter.astro";
 import MobileActionBar from "@components/MobileActionBar.astro";
+import AudienceConsent from "@components/AudienceConsent.astro";
 import { site } from "@data/site";
 
 interface Props {
@@ -72,6 +73,7 @@ const jsonLd = {
   </head>
   <body class="min-h-screen">
     <a href="#contenu" class="skip-link">Aller au contenu</a>
+    {chrome === "public" && <AudienceConsent />}
     {(prototype || historical) && <aside id="prototype-info" aria-label="Version de démonstration" class="border-b border-blue-200 bg-blue-950 px-5 py-3 text-center text-sm text-white">
       <strong>{approvedPrototype ? 'Sant’Innovation — version de présentation' : prototype ? 'Prototype Sant’Innovation — présentation à l’équipe' : 'Version de démonstration non validée'}</strong>
       <p>{approvedPrototype ? 'Équipe et adresses validées. Les rendez-vous se prennent directement sur Doctolib.' : prototype ? 'Les professionnels, lieux et actualités sont fictifs. Aucun rendez-vous ni demande de soins sur ce prototype.' : 'Informations historiques non validées. Cette version ne doit pas servir à organiser des soins.'}</p>

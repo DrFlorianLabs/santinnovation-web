@@ -1,5 +1,7 @@
 # Sant’Innovation — site public et administration
 
+La vitrine destinée à santinnovation.fr utilise WordPress. Le [guide WordPress](wordpress/README.md) décrit les mises à jour par la coordination et l’assemblage du thème. Les sources du site de présentation GitHub Pages sont également conservées dans ce dépôt.
+
 Astro fournit le site statique ; Payload fournit une administration réelle séparée. Aucun compte patient, formulaire médical, GED ni automatisation de réseaux sociaux. Depuis la validation du 10 octobre 2026, le prototype public GitHub Pages présente les textes et les coordonnées professionnelles approuvés dans `content/approved/`, avec un bandeau discret et `noindex`. Le CMS, les brouillons et les documents internes restent privés. Les tests utilisent une base synthétique distincte.
 
 ## Démarrer la recette synthétique
