@@ -48,98 +48,78 @@ document.querySelectorAll('[data-mobile-menu]').forEach((menu) => {
 });
 
 document.querySelectorAll('[data-site-map]').forEach((root) => {
-  const sites = JSON.parse(root.dataset.sites);
-  if (!sites.length) return;
+  const still = root.querySelector('[data-map-static] img');
+  if (!still) return;
+
+  const frame = root.querySelector('.msp-map-frame');
   const canvas = root.querySelector('[data-map-canvas]');
-  const intro = root.querySelector('[data-map-intro]');
-  const feedback = root.querySelector('[data-map-feedback]');
-  const status = root.querySelector('[data-map-status]');
-  const retry = root.querySelector('[data-map-retry]');
-  feedback.hidden = false;
-  retry.hidden = false;
+  const showImageError = () => {
+    frame.hidden = true;
+    root.querySelector('[data-map-error]').hidden = false;
+  };
+  still.addEventListener('error', showImageError, { once: true });
+  if (still.complete && !still.naturalWidth) {
+    showImageError();
+    return;
+  }
+
+  const L = window.L;
+  if (!L) return;
+  const bounds = L.latLngBounds(JSON.parse(root.dataset.bounds));
+  const sites = JSON.parse(root.dataset.sites);
+  const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let map;
-  let loading = false;
-  let attempt = 0;
-  let timer;
-  const load = () => {
-    if (loading) return;
-    loading = true;
-    const currentAttempt = ++attempt;
-    clearTimeout(timer);
+  const keepStatic = () => {
+    frame.classList.remove('is-interactive');
     map?.remove();
-    map = undefined;
-    retry.disabled = true;
-    feedback.hidden = false;
-    status.textContent = 'Chargement de la carte…';
-    canvas.setAttribute('aria-busy', 'true');
-    const failure = (message) => {
-      if (currentAttempt !== attempt) return;
-      clearTimeout(timer);
-      loading = false;
-      canvas.setAttribute('aria-busy', 'false');
-      feedback.hidden = false;
-      status.textContent = message;
-      retry.hidden = false;
-      retry.disabled = false;
-      retry.textContent = 'Réessayer le chargement de la carte';
-    };
-    timer = setTimeout(() => failure('La carte met trop de temps à répondre. Les adresses et les itinéraires restent utilisables.'), 15000);
-    try {
-      const L = window.L;
-      if (!L) throw new Error('Carte indisponible');
-      canvas.hidden = false;
-      intro.hidden = true;
-      const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      map = L.map(canvas, { scrollWheelZoom: false, zoomAnimation: animate, fadeAnimation: animate, markerZoomAnimation: animate });
-      let tileErrors = false;
-      const tiles = L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM_0_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', {
-        attribution: '&copy; <a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN">IGN — Plan IGN · Licence Ouverte</a>', minZoom: 0, maxZoom: 19,
-      });
-      tiles.on('loading', () => { tileErrors = false; });
-      tiles.on('tileerror', () => {
-        tileErrors = true;
-        failure('Le fond de carte est indisponible ou incomplet. Les adresses et les itinéraires restent utilisables.');
-      });
-      tiles.on('load', () => {
-        if (currentAttempt !== attempt || tileErrors) return;
-        clearTimeout(timer);
-        loading = false;
-        canvas.setAttribute('aria-busy', 'false');
-        status.textContent = '';
-        feedback.hidden = retry.hidden;
-        retry.disabled = false;
-        retry.textContent = 'Recharger la carte';
-      });
-      tiles.addTo(map);
-      sites.forEach((site) => {
-        const dot = document.createElement('span');
-        dot.className = 'map-pin';
-        dot.textContent = String(site.numero);
-        const popup = document.createElement('div');
-        const name = document.createElement('strong');
-        name.textContent = site.nom;
-        const address = document.createElement('p');
-        address.textContent = site.adresse;
+    canvas.hidden = true;
+  };
+
+  try {
+    canvas.hidden = false;
+    map = L.map(canvas, {
+      attributionControl: false, scrollWheelZoom: false, zoomSnap: 0.25,
+      maxBounds: bounds, maxBoundsViscosity: 1, maxZoom: 17,
+      zoomAnimation: animate, fadeAnimation: animate, markerZoomAnimation: animate,
+    });
+    const fitImage = () => map.setMinZoom(map.getBoundsZoom(bounds, true));
+    fitImage();
+    map.on('resize', fitImage);
+    map.fitBounds(sites.map((site) => [site.latitude, site.longitude]), {
+      padding: [30, 30], maxZoom: 16, animate: false,
+    });
+    L.imageOverlay(still.currentSrc || still.src, bounds)
+      .once('load', () => frame.classList.add('is-interactive'))
+      .once('error', keepStatic)
+      .addTo(map);
+
+    sites.forEach((site) => {
+      const dot = document.createElement('span');
+      dot.className = 'map-pin';
+      dot.textContent = String(site.numero);
+      const popup = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = site.nom;
+      const address = document.createElement('p');
+      address.textContent = site.adresse;
+      popup.append(name, address);
+      if (site.itineraire) {
         const direction = document.createElement('a');
-        direction.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.adresse)}`;
-        direction.textContent = 'Itinéraire';
+        direction.href = site.itineraire;
+        direction.textContent = 'Itinéraire sur Google Maps';
         direction.target = '_blank';
         direction.rel = 'noopener noreferrer';
         direction.setAttribute('aria-label', `Itinéraire vers ${site.nom} — nouvelle fenêtre`);
-        popup.append(name, address, direction);
-        L.marker([site.latitude, site.longitude], {
-          title: `${site.numero}. ${site.nom}`, alt: site.nom,
-          icon: L.divIcon({ className: '', html: dot, iconSize: [32, 32], iconAnchor: [16, 16] }),
-        }).addTo(map).bindPopup(popup);
-      });
-      map.fitBounds(L.latLngBounds(sites.map((site) => [site.latitude, site.longitude])), { padding: [30, 30], maxZoom: 15, animate: false });
-    } catch {
-      map?.remove();
-      map = undefined;
-      canvas.hidden = true;
-      intro.hidden = false;
-      failure('La carte ne peut pas être chargée. Les adresses et les itinéraires restent disponibles.');
-    }
-  };
-  retry.addEventListener('click', load);
+        popup.append(direction);
+      }
+      const label = `${site.numero}. ${site.nom}`;
+      const marker = L.marker([site.latitude, site.longitude], {
+        title: label, alt: label,
+        icon: L.divIcon({ className: '', html: dot, iconSize: [32, 32], iconAnchor: [16, 16] }),
+      }).addTo(map).bindPopup(popup);
+      marker.getElement().setAttribute('aria-label', label);
+    });
+  } catch {
+    keepStatic();
+  }
 });

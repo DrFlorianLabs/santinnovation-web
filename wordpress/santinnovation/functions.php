@@ -172,12 +172,30 @@ function sant_theme_address($post_id) {
     ))));
 }
 
+function sant_theme_coordinates($post_id) {
+    if (!sant_theme_meta($post_id, 'adresseVerifiee', false)) {
+        return null;
+    }
+    $latitude = sant_theme_meta($post_id, 'latitude');
+    $longitude = sant_theme_meta($post_id, 'longitude');
+    if (!is_numeric($latitude) || !is_numeric($longitude)
+        || abs((float) $latitude) > 90 || abs((float) $longitude) > 180) {
+        return null;
+    }
+    return array('latitude' => (float) $latitude, 'longitude' => (float) $longitude);
+}
+
+function sant_theme_directions_url($place) {
+    $point = sant_theme_coordinates($place->ID);
+    $destination = $point ? $point['latitude'] . ',' . $point['longitude'] : sant_theme_address($place->ID);
+    return $destination === '' ? '' : 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($destination);
+}
+
 function sant_theme_directions($place, $label = 'Itinéraire') {
-    $address = sant_theme_address($place->ID);
-    if (!$address) {
+    $url = sant_theme_directions_url($place);
+    if (!$url) {
         return;
     }
-    $url = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($address);
     $visible_label = $label . ' sur Google Maps';
     $accessible_label = $visible_label . ($label === 'Itinéraire' ? ' vers ' . get_the_title($place) : '') . ' — nouvelle fenêtre';
     echo '<a class="text-link" href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr($accessible_label) . '">';

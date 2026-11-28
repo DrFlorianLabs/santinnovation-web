@@ -64,7 +64,8 @@ au consentement et à la mesure des pages vues.
    Dans le menu Audience, cocher « Activer la mesure des vues consenties »
    et enregistrer. Contrôler sur navigateur vierge l’absence de comptage avant
    choix, le refus, l’acceptation puis le retrait depuis le pied de page.
-   Vérifier la carte à la demande et l’accès au tableau quotidien pour la
+   Vérifier que le plan et les repères apparaissent sans clic et sans appel
+   à un service cartographique externe. Vérifier l’accès au tableau quotidien pour la
    coordination. La mesure reste en pause sur le site de préparation.
    Conserver la date de bascule, le manifeste livré, les réglages et des captures
    datées du choix sur mobile et ordinateur. Pour la recette du compteur,

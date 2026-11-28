@@ -35,7 +35,8 @@ for (const name of ['santinnovation', 'santinnovation-contenus']) {
     if (info.isSymbolicLink() || !info.isDirectory() && !info.isFile()) {
       throw new Error('La livraison WordPress accepte uniquement des fichiers et dossiers ordinaires.');
     }
-    if (info.isFile() && !/\.(?:php|css|js|txt|json|svg|woff2)$/.test(entry)) {
+    const isLocalMap = name === 'santinnovation' && entry === 'assets/plan-besancon.webp';
+    if (info.isFile() && !isLocalMap && !/\.(?:php|css|js|txt|json|svg|woff2)$/.test(entry)) {
       throw new Error('Fichier WordPress hors du contrat de livraison.');
     }
   }
@@ -70,7 +71,7 @@ await cp(join(root, 'node_modules', 'leaflet', 'LICENSE'), join(mapAssets, 'lice
 
 // Reuse the compiled presentation that was reviewed, including its local fonts.
 // Only the general interaction script is retained. The WordPress script owns
-// the directory and the map, so the map keeps its explicit consent behavior.
+// the directory and the locally hosted map.
 const reference = join(root, '.local', 'vitrine-dist');
 const referenceHTML = await readFile(join(reference, 'index.html'), 'utf8');
 const referenceAssets = join(reference, '_astro');

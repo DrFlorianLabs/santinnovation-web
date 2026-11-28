@@ -53,8 +53,13 @@ function fixture(renderer, reverseOrder) {
     ? astroConsent.replace(/^---[\s\S]*?---/, '').split('<script>')[0].replace(/href=\{withBase\('[^']+'\)\}/g, 'href="/privacy"')
     : wpConsent.replace(/<\?php[\s\S]*?\?>/g, '');
   const footer = (renderer === 'astro' ? astroFooter : wpFooter).match(/<button[^>]*data-consent-(?:open|withdraw)[^>]*>[\s\S]*?<\/button>/g).join('');
-  const mapButton = (renderer === 'astro' ? astroMap : wpMap).match(/<button[^>]*data-map-activate[^>]*>[\s\S]*?<\/button>/)[0];
-  const sites = JSON.stringify([{ id: 'lieu-fictif', numero: 1, nom: 'Lieu fictif', adresse: '1 rue de démonstration, Ville fictive', latitude: 0, longitude: 0 }]).replaceAll('"', '&quot;');
+  const sites = JSON.stringify([{ id: 'lieu-fictif', numero: 1, nom: 'Lieu fictif', adresse: '1 rue de démonstration, Ville fictive', latitude: 0, longitude: 0, itineraire: 'https://www.google.com/maps/dir/?api=1&destination=0%2C0' }]).replaceAll('"', '&quot;');
+  const mapPanel = renderer === 'astro'
+    ? `<div data-map-panel><div data-map-intro>Localiser le lieu fictif</div>
+      <div class="map-canvas" data-map-canvas hidden></div>
+      <div data-map-feedback hidden><p data-map-status role="status"></p>${astroMap.match(/<button[^>]*data-map-activate[^>]*>[\s\S]*?<\/button>/)[0]}</div></div>`
+    : `<div class="msp-map-frame"><div data-map-static><img src="/plan-fictif.png" alt="Plan de démonstration"></div>
+      <div class="map-canvas" data-map-canvas hidden></div></div><p data-map-error hidden></p>`;
   const scripts = reverseOrder ? ['audience.js', 'consent.js'] : ['consent.js', 'audience.js'];
   const contentLinks = Array.from({ length: 72 }, (_, index) => `<p><a href="#contenu">Lien fictif ${index + 1}</a></p>`).join('');
   return `<!doctype html>
@@ -91,13 +96,7 @@ function fixture(renderer, reverseOrder) {
   <header><button type="button" data-synthetic-menu>Menu</button><a href="#contenu">Rendez-vous fictif</a></header>
   <main id="contenu">
     <h1>Maison de santé fictive</h1>
-    <div data-site-map data-sites="${sites}">
-      <div data-map-panel>
-        <div data-map-intro>Localiser le lieu fictif</div>
-        <div class="map-canvas" data-map-canvas hidden></div>
-        <div data-map-feedback hidden><p data-map-status role="status"></p>${mapButton}</div>
-      </div>
-    </div>
+    <div data-site-map data-sites="${sites}" data-bounds="[[-0.01,-0.01],[0.01,0.01]]">${mapPanel}</div>
     <p>1 rue de démonstration, Ville fictive</p>
     ${contentLinks}
   </main>
@@ -135,6 +134,10 @@ async function pageFixture(renderer, { reverseOrder = false, blockedStorage = fa
       return route.fulfill({ status: 200, contentType: 'image/png', body: transparentTile });
     }
     if (url.origin !== origin) throw new Error('Unexpected external request in synthetic test');
+    if (url.pathname === '/plan-fictif.png') {
+      requests.push({ type: 'local-map' });
+      return route.fulfill({ status: 200, contentType: 'image/png', body: transparentTile });
+    }
     if (url.pathname === '/audience') {
       requests.push({ type: 'audience', body: route.request().postData(), headers: route.request().headers() });
       return route.fulfill({ status: 204 });
@@ -225,8 +228,13 @@ try {
       const run = await pageFixture(renderer, { reverseOrder });
       try {
         const { page } = run;
-        await page.locator('[data-map-activate]').waitFor({ state: 'visible' });
-        await page.locator('[data-map-activate]').scrollIntoViewIfNeeded();
+        if (renderer === 'astro') {
+          await page.locator('[data-map-activate]').scrollIntoViewIfNeeded();
+        } else {
+          assert.ok(wpMap.includes('data-map-static') && !wpMap.includes('data-map-activate'));
+          await page.locator('.leaflet-image-layer').waitFor({ state: 'visible' });
+          assert.ok(run.count('local-map') > 0);
+        }
         await page.waitForTimeout(100);
         assert.equal(run.count('audience'), 0);
         assert.equal(run.count('map'), 0);
@@ -253,12 +261,19 @@ try {
         await page.reload();
         await page.waitForTimeout(100);
         assert.equal(run.count('audience'), 1);
-        await page.locator('[data-map-activate]').click();
-        await page.waitForTimeout(300);
-        assert.ok(run.count('map') > 0);
+        if (renderer === 'astro') {
+          await page.locator('[data-map-activate]').click();
+          await page.waitForTimeout(300);
+          assert.ok(run.count('map') > 0);
+        } else {
+          await page.locator('.leaflet-marker-icon').click();
+          const href = await page.locator('.leaflet-popup a[target="_blank"]').getAttribute('href');
+          assert.equal(new URL(href).searchParams.get('destination'), '0,0');
+          assert.equal(run.count('map'), 0);
+        }
         assert.equal(run.count('audience'), 1);
         assert.deepEqual(run.errors, []);
-        results.push({ renderer, reverseOrder, refusalWithdrawalAndVoluntaryMap: 'passed' });
+        results.push({ renderer, reverseOrder, refusalAndWithdrawal: 'passed', map: renderer === 'astro' ? 'on demand' : 'local on load' });
       } finally { await run.context.close(); }
     }
     const expiredAt = Date.now() - 181 * 86400000;

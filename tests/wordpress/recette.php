@@ -87,6 +87,10 @@ $camille = get_page_by_path('camille-exemple', OBJECT, 'sant_pro');
 $north = get_page_by_path('lieu-nord-fictif', OBJECT, 'sant_lieu');
 $south = get_page_by_path('lieu-sud-fictif', OBJECT, 'sant_lieu');
 sant_check(santinnovation_meta($camille->ID, 'lieux', []) === [$north->ID], 'Relations résolues vers les fiches WordPress');
+sant_check(sant_theme_directions_url($north) === 'https://www.google.com/maps/dir/?api=1&destination=47.25%2C6.02', 'Itinéraire vers le point vérifié du cabinet fictif');
+update_post_meta($north->ID, 'santinnovation_adresseVerifiee', false);
+sant_check(sant_theme_coordinates($north->ID) === null && str_ends_with(sant_theme_directions_url($north), rawurlencode(sant_theme_address($north->ID))), 'Une adresse non vérifiée conserve un itinéraire textuel');
+update_post_meta($north->ID, 'santinnovation_adresseVerifiee', true);
 
 $changed = '<p>Correction conservée lors d’un nouvel import.</p>';
 wp_update_post(['ID' => $camille->ID, 'post_content' => $changed]);
